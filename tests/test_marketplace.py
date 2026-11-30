@@ -74,3 +74,16 @@ def test_packaged_template_carries_the_attribution_pid():
     assert build.packaged_template(template, None) == template
     with pytest.raises(SystemExit):
         build.packaged_template(template, "not-a-guid")
+
+
+def test_every_input_has_a_tooltip():
+    # arm-ttk "CreateUIDefinition Tooltips Should Be Present": every input element needs a toolTip
+    # (only display elements such as TextBlock are exempt). It rejected the first submission.
+    display_only = {
+        "Microsoft.Common.TextBlock",
+        "Microsoft.Common.InfoBox",
+        "Microsoft.Common.Section",
+    }
+    for element in _elements(_ui()):
+        if element["type"] not in display_only:
+            assert element.get("toolTip"), element["name"]
