@@ -20,6 +20,7 @@
             "name": "scopeType",
             "type": "Microsoft.Common.OptionsGroup",
             "label": "Discover by",
+            "toolTip": "Discover Azure Databricks workspaces and ADLS Gen2 accounts in a list of subscriptions, or in every subscription under a management group.",
             "defaultValue": "Subscriptions",
             "constraints": {
               "allowedValues": [
@@ -54,6 +55,7 @@
             "name": "windowDays",
             "type": "Microsoft.Common.Slider",
             "label": "Days without a read that make data unused",
+            "toolTip": "A table or file with no read for this many days is reported as unused. Longer windows give fewer, more certain findings.",
             "min": 7,
             "max": 395,
             "defaultValue": 90,
@@ -77,6 +79,7 @@
             "name": "cron",
             "type": "Microsoft.Common.TextBox",
             "label": "Daily audit time (cron, UTC)",
+            "toolTip": "When the daily audit runs, as a cron expression in UTC. The default, 0 6 * * *, runs every day at 06:00 UTC.",
             "defaultValue": "0 6 * * *",
             "constraints": {
               "required": true,
