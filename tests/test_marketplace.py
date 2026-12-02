@@ -76,6 +76,25 @@ def test_packaged_template_carries_the_attribution_pid():
         build.packaged_template(template, "not-a-guid")
 
 
+# Always registered in every subscription, so customers need not do anything for them.
+_ALWAYS_REGISTERED = {"Microsoft.Resources", "Microsoft.Authorization"}
+
+
+def test_customer_prerequisites_list_every_resource_provider():
+    # A managed application cannot register providers in the customer's subscription: a missing
+    # one (Microsoft.App, in a landing zone) failed a customer's deployment. The wizard and the
+    # README must name every provider the template uses.
+    bicep = (HERE / "main.bicep").read_text(encoding="utf-8")
+    used = set(re.findall(r"^resource \w+ '(Microsoft\.\w+)/", bicep, re.MULTILINE))
+    needed = used - _ALWAYS_REGISTERED
+    assert "Microsoft.App" in needed
+    (box,) = [e for e in _ui()["parameters"]["basics"] if e["name"] == "resourceProviders"]
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    for namespace in needed:
+        assert namespace in box["options"]["text"], namespace
+        assert f"`{namespace}`" in readme, namespace
+
+
 def test_every_input_has_a_tooltip():
     # arm-ttk "CreateUIDefinition Tooltips Should Be Present": every input element needs a toolTip
     # (only display elements such as TextBlock are exempt). It rejected the first submission.

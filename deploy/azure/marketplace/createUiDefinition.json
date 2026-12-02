@@ -3,7 +3,18 @@
   "handler": "Microsoft.Azure.CreateUIDef",
   "version": "0.1.2-preview",
   "parameters": {
-    "basics": [],
+    "basics": [
+      {
+        "name": "resourceProviders",
+        "type": "Microsoft.Common.InfoBox",
+        "visible": true,
+        "options": {
+          "icon": "Warning",
+          "text": "Before you deploy: the subscription must have these resource providers registered: Microsoft.App, Microsoft.OperationalInsights, Microsoft.ManagedIdentity and Microsoft.Storage (Subscriptions > Resource providers > Register, or az provider register --namespace <name>). A managed application cannot register them itself; without them the deployment fails with \"The subscription is not registered to use namespace 'Microsoft.App'\". Select this box for the steps.",
+          "uri": "https://github.com/WiliamRosa/cosmosproof/blob/main/deploy/azure/marketplace/README.md#before-you-deploy"
+        }
+      }
+    ],
     "steps": [
       {
         "name": "scope",
