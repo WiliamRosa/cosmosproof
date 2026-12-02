@@ -46,7 +46,7 @@ CosmosProof never deletes, moves or changes your data. It runs as a managed iden
 
 **What this offer deploys**
 
-A Managed Application in your subscription: a user-assigned managed identity, a scheduled Azure Container Apps Job that runs the audit daily, a storage account for the reports, and a Log Analytics workspace for the run logs. After deployment, you grant the identity read access and a workspace administrator installs the app; the deployment outputs list the exact steps.
+A Managed Application in your subscription: a user-assigned managed identity, a scheduled Azure Container Apps Job that runs the audit daily, a storage account for the reports, and a Log Analytics workspace for the run logs. Before deploying, register the resource providers Microsoft.App, Microsoft.OperationalInsights, Microsoft.ManagedIdentity and Microsoft.Storage in the subscription (a one-time step; the wizard shows how). After deployment, you grant the identity read access and a workspace administrator installs the app; the deployment outputs list the exact steps.
 
 ## Search keywords (max 3)
 

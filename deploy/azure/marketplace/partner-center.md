@@ -60,13 +60,17 @@ One plan, ID `free` (name Free). Plan IDs are permanent: pick one that will stil
    - Customer access: **Enable full access**, so the customer can run the job by hand and read its logs in the managed resource group (no billing meters to protect).
    - Customer actions, policies and the notification endpoint: leave empty.
 
-## 7. Review and publish
+## 7. Resell through CSPs
+
+Customers on a CSP subscription (bought through a Microsoft partner) can only deploy the offer if it is open to CSP resellers; otherwise the deployment stops right away saying the offer is not available to CSP subscriptions. In **Resell through CSPs**, choose **Any partner in the CSP program**. Partner Center then requires, in the offer's contacts, a **CSP Program contact** (name, e-mail, phone) and a **CSP Program marketing materials** URL: https://cosmosdata.ai/proof/.
+
+## 8. Review and publish
 
 **Review and publish** runs the certification (arm-ttk on the package, the listing rules). The rules that rejected the Cosmos Semantic package once are kept as tests in `tests/test_marketplace.py`; run `uv run pytest tests/test_marketplace.py` before every upload.
 
 When the offer reaches **Preview**:
 
-1. Deploy it from the preview link with the test subscription.
+1. Deploy it from the preview link with the test subscription (with the resource providers of the [README](README.md#before-you-deploy) registered).
 2. Follow the deployment outputs: give the identity Reader on the scope, and as a workspace administrator install the app (`app/deploy.py --identity-app-id <client id>`).
 3. Open the app, check that the discovered resources appear, run the job once by hand (`az containerapp job start`) and check the findings.
 4. Delete the test deployment, then **Go live**.
