@@ -40,7 +40,7 @@ If `.claude/PAUSED` exists on `main`, do nothing except post the daily report sa
 6. Release: when `CHANGELOG.md` `[Unreleased]` has user-facing changes and the last release is at least 7 days old (at once for a wrong-finding or security fix), have `docs-release` prepare the release pull request, merge it, then tag the merge commit (`POST .../git/refs` with `refs/tags/vX.Y.Z`) and create the GitHub release (`POST .../releases`) with the changelog section as its body. The local runner repackages for the Marketplace.
 7. With nothing to do, open nothing and propose work in the next daily.
 
-**Daily report (20:30 São Paulo, every day).** Read open issues and pull requests, checks, labels, releases, the previous daily, the maintainer's comments and the local runner's comment. Post the report below as a new issue labelled `daily` (create the label if missing) and close earlier dailies.
+**Daily report (20:30 São Paulo, every day).** Read open issues and pull requests, checks, labels, releases, the previous daily, the maintainer's comments and the local runner's comments, including its **environment** status (Chrome logins, Docker, Databricks, Partner Center publishing steps). List every item it reports as DOWN under Risks and blockers with what it blocks, report the Marketplace publishing step under Released and published, and do not plan work that depends on a dependency that is down. Post the report below as a new issue labelled `daily` (create the label if missing) and close earlier dailies.
 
 ```markdown
 # Daily <YYYY-MM-DD>
