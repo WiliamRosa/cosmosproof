@@ -1,4 +1,5 @@
 import json
+from datetime import timedelta
 
 from cosmosproof.demo import demo_report
 from cosmosproof.publish import LocalTarget, previous_report, publish, run_id
@@ -14,9 +15,7 @@ def test_publish_marks_new_ongoing_and_resolved(tmp_path):
     second = first.model_copy(
         update={
             "findings": first.findings[1:],
-            "generated_at": first.generated_at.replace(microsecond=0).replace(
-                second=(first.generated_at.second + 1) % 60
-            ),
+            "generated_at": first.generated_at.replace(microsecond=0) + timedelta(seconds=1),
         }
     )
     if run_id(second) == run_id(first):
